@@ -8,6 +8,8 @@ const {el,fmt,num}=M;
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzwP_tF1SeJIBgB7HxTRBi374NiF0tQXGcSBFUk7EPPu1rSAepDsALW-iHeny6yo1Y/exec';
 const $=id=>document.getElementById(id);
 const tally=(k,b)=>{try{window.MWTally&&window.MWTally(k,b||bankSel.value);}catch{}};
+// For the feedback card (feedback.js): the rating is about the bank on screen.
+window.FB_CONTEXT=()=>({island:'JM',mode:'marine',place:bankSel.value||''});
 const bankSel=$('bank-select'),period=$('bank-period'),live=$('bank-live');
 const title=$('bank-title'),updatedEl=$('bank-updated'),state=$('bank-state');
 const setRating=node=>{node.id='bank-rating';$('bank-rating').replaceWith(node);};
