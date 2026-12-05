@@ -38,6 +38,8 @@ for(const folder of ['instagram/generated']){
     }catch(e){console.warn('WEBP SKIPPED',name,e.message);}
   }
 }
+// Search-engine and sharing tags, readable forecast text, sitemap and robots.txt.
+await (await import('./seo.mjs')).seo();
 // GitHub Pages serves this artifact as-is (no Jekyll processing).
 await writeFile(join(OUT,'.nojekyll'),'');
 console.log(`SITE BUILT: ${converted} posters converted to WebP, ${(savedBytes/1048576).toFixed(1)} MB smaller`);
