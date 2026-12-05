@@ -209,3 +209,8 @@ body,button,input,select,textarea,#marine-shared-footer,#marine-shared-footer *{
 .site-header .header-actions .nav-home img{width:24px;height:24px;border-radius:6px;display:block}
 .site-header .header-actions .nav-home:hover{background:rgba(255,255,255,.18);border-color:#fff}
 @media(max-width:600px){.site-header .header-actions .nav-home{padding:6px;min-width:44px;min-height:40px;justify-content:center}.site-header .header-actions .nav-home span{display:none}}
+
+/* Plain-text forecast written at build time (shown until the live outlook loads; read by search engines) */
+.seo-today{grid-column:1/-1;background:rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;color:inherit}
+.seo-today h2{font-size:18px;margin:0 0 8px}.seo-today p,.seo-today li{font-size:14px;line-height:1.45;margin:5px 0}
+.seo-today ul{padding-left:18px;margin:4px 0}.seo-today .seo-note{font-size:12px;opacity:.8}
