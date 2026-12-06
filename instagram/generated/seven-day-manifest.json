@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-06T16:13:05.447Z-3e74512c-822e-4c36-bb0b-6c3ac4f460f8",
+  "mode": "PRODUCTION",
+  "days": [
+    {
+      "date": "2026-12-06",
+      "category": "short-range",
+      "status": "YELLOW",
+      "worstStatus": "RED",
+      "comfort": "3.5/5",
+      "image": "seven-day-2026-12-06.png",
+      "sha256": "48ebbf7d51f4a30c0ac9698ec32efa5f6d1a53b97d2f9e4d6e6f007d96417726"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "3.8/5",
+      "image": "seven-day-2026-12-07.png",
+      "sha256": "0e0ba520e63aa25aabf46213028f66c61ee50fd9981894574e12571472598f41"
+    },
+    {
+      "date": "2026-12-08",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4/5",
+      "image": "seven-day-2026-12-08.png",
+      "sha256": "6a14cbba7312f881b30631d11209e282921740c6ca5e7298b1ab2b25326801c5"
+    },
+    {
+      "date": "2026-12-09",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "3.9/5",
+      "image": "seven-day-2026-12-09.png",
+      "sha256": "d75a63439c4459e138ae9f19ed2e9f10476e6057f1a400cc69d527aa6de5f06a"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "RED",
+      "comfort": "3.7/5",
+      "image": "seven-day-2026-12-10.png",
+      "sha256": "ffeb56daa4a4820000a50bdc2226838422392d30afc80196d022b0131d97c49f"
+    },
+    {
+      "date": "2026-12-11",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "RED",
+      "comfort": "4.1/5",
+      "image": "seven-day-2026-12-11.png",
+      "sha256": "e4a029113461ba1dfa5d42b85870a2062d766334acbd4248a33f79962df1cdc4"
+    },
+    {
+      "date": "2026-12-12",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "RED",
+      "comfort": "4/5",
+      "image": "seven-day-2026-12-12.png",
+      "sha256": "f0a950d6fba624a6e84811df1722adf9474907df81344ac499c90eb02fa598c3"
+    }
+  ]
+}
