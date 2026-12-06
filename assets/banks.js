@@ -251,6 +251,10 @@ function highlightMarker(key){
     bankSel.value=banks.some(b=>b.key===fromHash)?fromHash:banks[0]?.key||'';
     update();
     tally('open');
+    /* Arrived from the daily email (?src=email): count it once, then tidy the address so a refresh or share isn't counted again. */
+    const qs=new URLSearchParams(location.search);
+    if(qs.get('src')==='email'){tally('mail',banks.some(b=>b.key===fromHash)?fromHash:'all');qs.delete('src');qs.delete('d');try{history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:'')+location.hash);}catch{}}
+    if(fromHash&&banks.some(b=>b.key===fromHash))requestAnimationFrame(()=>$('bank-card').scrollIntoView({block:'start'}));
     const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();buildMap();}},{rootMargin:'200px'});
     io.observe(mapBox);
   }catch{state.textContent='Fishing locations could not be loaded. Please refresh the page.';}
