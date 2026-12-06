@@ -5,7 +5,7 @@
 body,button,input,select,textarea,#marine-shared-footer,#marine-shared-footer *{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .stat dd,.table-scroll td,.day-btn .day-num{font-variant-numeric:tabular-nums}
 :root{
-  --mw-ink:#123145;--mw-ink-2:#365c73;--mw-muted:#5b7486;--mw-line:#d5e6ee;--mw-surface:#ffffff;--mw-tint:#eef6f9;
+  --mw-ink:#123145;--mw-ink-2:#365c73;--mw-muted:#4a6273;--mw-line:#d5e6ee;--mw-surface:#ffffff;--mw-tint:#eef6f9;
   --mw-green:#17834a;--mw-green-bg:#e5f5ea;--mw-amber:#f5b942;--mw-amber-ink:#5b3d00;--mw-amber-bg:#fff4d6;
   --mw-red:#c83c45;--mw-red-bg:#fdecec;--mw-grey:#7a8c99;--mw-grey-bg:#eef2f5;
 }
@@ -214,3 +214,7 @@ body,button,input,select,textarea,#marine-shared-footer,#marine-shared-footer *{
 .seo-today{grid-column:1/-1;background:rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;color:inherit}
 .seo-today h2{font-size:18px;margin:0 0 8px}.seo-today p,.seo-today li{font-size:14px;line-height:1.45;margin:5px 0}
 .seo-today ul{padding-left:18px;margin:4px 0}.seo-today .seo-note{font-size:12px;opacity:.8}
+
+/* Contrast: keep small labels fully opaque so they stay readable on coloured pills and banners */
+.banner-sub,.rating-pill small{opacity:1}
+.teal{color:#0a7891}
