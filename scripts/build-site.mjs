@@ -19,7 +19,9 @@ async function copyTree(dir){
     if(entry.isDirectory()){if(!SKIP_DIRS.has(rel)&&!entry.name.startsWith('.'))await copyTree(rel);continue;}
     // Keep the font licence next to the font (the OFL asks for it to travel with the font files).
     const keepLicence=rel.startsWith(join('assets','fonts'))&&entry.name.endsWith('.txt');
-    if((!keepLicence&&SKIP_EXT.has(extname(entry.name).toLowerCase()))||entry.name==='.gitignore')continue;
+    // IndexNow key file (public by design: it proves to Bing that IndexNow pings come from this site).
+    const keepIndexNow=!dir&&/^[0-9a-f]{32}\.txt$/.test(entry.name);
+    if((!keepLicence&&!keepIndexNow&&SKIP_EXT.has(extname(entry.name).toLowerCase()))||entry.name==='.gitignore')continue;
     await mkdir(join(OUT,dir||''),{recursive:true});
     await cp(rel,join(OUT,rel));
   }
