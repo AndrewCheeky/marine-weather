@@ -250,10 +250,20 @@ function highlightMarker(key){
     const fromHash=new URLSearchParams(location.hash.split('?')[1]||'').get('bank');
     bankSel.value=banks.some(b=>b.key===fromHash)?fromHash:banks[0]?.key||'';
     update();
-    tally('open');
-    /* Arrived from the daily email (?src=email): count it once, then tidy the address so a refresh or share isn't counted again. */
+    /* Arrived from the daily email (?src=email): count it once, then tidy the address so a refresh or share isn't counted again.
+       Mail security scanners open every link in an email in a hidden browser, so an email visit is only counted once the
+       visitor touches, clicks, scrolls with a wheel or presses a key (or stays 20 seconds on a visible page). */
     const qs=new URLSearchParams(location.search);
-    if(qs.get('src')==='email'){tally('mail',banks.some(b=>b.key===fromHash)?fromHash:'all');qs.delete('src');qs.delete('d');try{history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:'')+location.hash);}catch{}}
+    if(qs.get('src')==='email'){
+      const bank=banks.some(b=>b.key===fromHash)?fromHash:'all';
+      if(!navigator.webdriver){
+        const evs=['pointerdown','touchstart','wheel','keydown'];let done=false,timer=0,shown=0;
+        const count=()=>{if(done)return;done=true;evs.forEach(e=>removeEventListener(e,count,true));clearInterval(timer);tally('open',bank==='all'?bankSel.value:bank);tally('mail',bank);};
+        evs.forEach(e=>addEventListener(e,count,{capture:true,passive:true}));
+        timer=setInterval(()=>{if(document.visibilityState==='visible'&&++shown>=20)count();},1000);
+      }
+      qs.delete('src');qs.delete('d');try{history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:'')+location.hash);}catch{}
+    }else tally('open');
     if(fromHash&&banks.some(b=>b.key===fromHash))requestAnimationFrame(()=>$('bank-card').scrollIntoView({block:'start'}));
     const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();buildMap();}},{rootMargin:'200px'});
     io.observe(mapBox);
