@@ -1,6 +1,6 @@
 // Search-engine and sharing extras, run at the end of build-site.mjs on the finished _site/:
-//  - a plain-text forecast in index.html (inside #area-grid, which the live outlook replaces for visitors),
-//    so search engines and anyone without JavaScript can read today's conditions for every bank;
+//  - a visible "in words" forecast section in index.html (below the bank details), so search engines and
+//    anyone without JavaScript can read today's conditions and each bank's status;
 //  - canonical, share (Open Graph / X) and structured-data tags on every page;
 //  - sitemap.xml and robots.txt.
 import {readFile, writeFile} from 'node:fs/promises';
@@ -23,30 +23,42 @@ async function bankLines() {
   const today = todayJM(), tomorrow = new Date(Date.parse(today + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
   const anyFile = Object.values(files).find(Boolean);
   const day = anyFile && daylight(anyFile, today).length >= 3 ? today : tomorrow;
-  const out = []; let newest = null, from = null;
+  // Each bank's status for that day (GREEN / YELLOW or AMBER / RED), from the day's forecast poster data.
+  const poster = ((await readJson(`instagram/generated/seven-day-${day}.json`)) || {}).poster || {};
+  const st = {}; (poster.areas || []).forEach(a => { if (a && a.key) st[a.key] = String(a.status || '').toUpperCase(); });
+  const WORD = {GREEN: 'good', YELLOW: 'take care', AMBER: 'take care', RED: 'rough'};
+  const out = [], rated = []; let newest = null, from = null;
   for (const b of banks) {
     const f = files[b.key], hrs = daylight(f, day);
     if (!hrs.length) continue;
     from = from == null || +hrs[0].hour < from ? +hrs[0].hour : from;
     const max = k => Math.max(...hrs.map(h => Number(h.metrics[k]) || 0));
     const calm = hrs.reduce((a, h) => (h.metrics.avgWindKn + h.metrics.avgWaveM * 8) < (a.metrics.avgWindKn + a.metrics.avgWaveM * 8) ? h : a);
-    out.push(`<li><b>${esc(b.name)}:</b> wind up to ${Math.round(max('avgWindKn'))} kt, gusts ${Math.round(max('peakGustKn'))} kt, seas up to ${ft(max('avgWaveM'))} ft. Calmest around ${h12(calm.hour)}.</li>`);
+    if (st[b.key]) rated.push([b.name.replace(/ Bank$/, ''), st[b.key]]);
+    out.push(`<li><b>${esc(b.name)}${st[b.key] ? ` (${WORD[st[b.key]] || 'see forecast'})` : ''}:</b> wind up to ${Math.round(max('avgWindKn'))} kt, gusts ${Math.round(max('peakGustKn'))} kt, seas up to ${ft(max('avgWaveM'))} ft. Calmest around ${h12(calm.hour)}.</li>`);
     if (f.generated_at && (!newest || f.generated_at > newest)) newest = f.generated_at;
   }
   const when = `${day === today ? 'Today' : 'Tomorrow'} (${dayName(day)}), ${h12(from ?? 6)}–5 PM`;
-  return {html: out.join(''), newest, when};
+  // One-line summary: how many banks are good, which need care, which are rough.
+  const pick = s => rated.filter(r => s.includes(r[1])).map(r => r[0]);
+  const good = pick(['GREEN']), care = pick(['YELLOW', 'AMBER']), rough = pick(['RED']);
+  const list = xs => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+  const lead = rated.length ? (good.length ? `Good at ${good.length} of ${rated.length} banks` : `No bank rated good`) + (care.length ? `; take care at ${list(care)}` : '') + (rough.length ? `; rough at ${list(rough)}` : '') + '.' : '';
+  return {html: out.join(''), newest, when, lead};
 }
 
 async function summary() {
-  const {html: banks, newest, when} = await bankLines();
+  const {html: banks, newest, when, lead} = await bankLines();
   const seven = await readJson('instagram/generated/seven-day-manifest.json');
   const days = (seven && seven.days || []).filter(d => d.date >= todayJM()).slice(0, 7)
     .map(d => `${dayName(d.date)}: comfort ${esc(d.comfort)}${d.category === 'extended' ? ' (extended outlook)' : ''}`);
   if (!banks && !days.length) return '';
-  let h = '<div class="seo-today"><h2>Jamaica marine weather today</h2>';
-  if (banks) h += `<p>${esc(when)}: wind and seas at Jamaica’s fishing banks.</p><ul>${banks}</ul>`;
+  // A visible section of its own (it stays when the live outlook loads), below the bank details.
+  let h = '<section class="section seo-words" id="in-words" aria-labelledby="in-words-h"><div class="section-intro">' +
+    '<p class="eyebrow teal">IN WORDS</p><h2 id="in-words-h">Jamaica marine weather today</h2>';
+  if (banks) h += `<p><b>${esc(when)}:</b> ${esc(lead)} Wind and seas at Jamaica’s fishing banks:</p><ul>${banks}</ul>`;
   if (days.length) h += `<p><b>7-day marine outlook:</b> ${days.join(' · ')}.</p>`;
-  h += `<p class="seo-note">${newest ? 'Updated ' + esc(new Intl.DateTimeFormat('en-GB', {timeZone: TZ, dateStyle: 'medium', timeStyle: 'short'}).format(new Date(newest))) + ' (Jamaica time). ' : ''}Forecast guidance only, not for navigation. Turn on JavaScript for the full hour-by-hour forecast, charts and map.</p></div>`;
+  h += `<p class="seo-note">${newest ? 'Updated ' + esc(new Intl.DateTimeFormat('en-GB', {timeZone: TZ, dateStyle: 'medium', timeStyle: 'short'}).format(new Date(newest))) + ' (Jamaica time). ' : ''}Forecast guidance only, not for navigation; check <a href="https://metservice.gov.jm/" rel="noopener">official marine advisories</a>. Choose a bank above for its hour-by-hour forecast.</p></div></section>`;
   return h;
 }
 
@@ -79,7 +91,7 @@ export async function seo() {
     html = html.replace('</head>', tags + '\n</head>');
     if (file === 'index.html') {
       const s = await summary();
-      if (s) html = html.replace('<div class="area-grid" id="area-grid" aria-live="polite"></div>', `<div class="area-grid" id="area-grid" aria-live="polite">${s}</div>`);
+      if (s) html = html.replace('\n<div id="marine-shared-footer"></div>', '\n' + s + '\n<div id="marine-shared-footer"></div>');
     }
     await writeFile(join(OUT, file), html);
   }

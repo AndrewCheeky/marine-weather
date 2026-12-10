@@ -218,3 +218,12 @@ body,button,input,select,textarea,#marine-shared-footer,#marine-shared-footer *{
 /* Contrast: keep small labels fully opaque so they stay readable on coloured pills and banners */
 .banner-sub,.rating-pill small{opacity:1}
 .teal{color:#0a7891}
+/* "In words" forecast section (written at build time by scripts/seo.mjs) */
+.seo-words{background:#fff;border-top:1px solid #d7e5e9}
+.seo-words .section-intro{max-width:1050px}
+.seo-words h2{font-size:clamp(26px,3vw,36px)!important}
+.seo-words p,.seo-words li{color:#3c5a69;font-size:15px;line-height:1.6;margin:6px 0}
+.seo-words ul{padding-left:20px;margin:8px 0;columns:2 360px;column-gap:32px}
+.seo-words li{break-inside:avoid}
+.seo-words .seo-note{font-size:13px;color:#5b7482}
+.seo-words a{color:#086783}
