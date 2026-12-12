@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-12T06:53:35.732Z-a79ecb55-9fe6-4d10-a721-32055a425449",
+  "mode": "PRODUCTION",
+  "days": [
+    {
+      "date": "2026-12-12",
+      "category": "short-range",
+      "status": "RED",
+      "worstStatus": "RED",
+      "comfort": "3.8/5",
+      "image": "seven-day-2026-12-12.png",
+      "sha256": "4a785778bb51e21835122591eb424c329bc58635a912f92fc3b0af185b435568"
+    },
+    {
+      "date": "2026-12-13",
+      "category": "short-range",
+      "status": "RED",
+      "worstStatus": "RED",
+      "comfort": "2.7/5",
+      "image": "seven-day-2026-12-13.png",
+      "sha256": "1e76ea258419a58f5502d913852d992e5e952031e46dbf04a22edbaa8e661844"
+    },
+    {
+      "date": "2026-12-14",
+      "category": "short-range",
+      "status": "RED",
+      "worstStatus": "RED",
+      "comfort": "2.2/5",
+      "image": "seven-day-2026-12-14.png",
+      "sha256": "53de801301bc5ed6dc3d80139852919c8993a1a59950ea34185eb5623b74cdef"
+    },
+    {
+      "date": "2026-12-15",
+      "category": "extended",
+      "status": "RED",
+      "worstStatus": "RED",
+      "comfort": "2.5/5",
+      "image": "seven-day-2026-12-15.png",
+      "sha256": "29e23d5754d5549eeba98fb657f56e5f1cd7f7c64c625ab8b5346505d8375fa8"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "extended",
+      "status": "YELLOW",
+      "worstStatus": "RED",
+      "comfort": "3.3/5",
+      "image": "seven-day-2026-12-16.png",
+      "sha256": "1ce79b8c5db428c4b92ba8604655f37061fb48eff8fff29f9e6d7a2f892e8142"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "3.8/5",
+      "image": "seven-day-2026-12-17.png",
+      "sha256": "9e1288c5906d8e3d23854eb98e4a8796c720065435d97873e283d30dc1a63459"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "GREEN",
+      "comfort": "4.3/5",
+      "image": "seven-day-2026-12-18.png",
+      "sha256": "c6694b525001556649b6557d36a8694ba71fde65f10b0f59691ccb52b985d58d"
+    }
+  ]
+}
