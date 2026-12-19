@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-19T16:07:49.241Z-bbaec430-4477-431b-b2de-1ff0b4e6ee83",
+  "mode": "PRODUCTION",
+  "days": [
+    {
+      "date": "2026-12-19",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "GREEN",
+      "comfort": "4.2/5",
+      "image": "seven-day-2026-12-19.png",
+      "sha256": "4551c13c78ba690f4b5a6b41c79121f7fb2d6b9367c2215bee4309849268d42b"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "GREEN",
+      "comfort": "4.7/5",
+      "image": "seven-day-2026-12-20.png",
+      "sha256": "86c194f3f77e818cd5d37980ba942cd3a52cd2609eeef801815cd845bdcad2f4"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.6/5",
+      "image": "seven-day-2026-12-21.png",
+      "sha256": "d60455a6a7da520ce8325f3eb8579802f175401bd6358789a985644b0b08cf19"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "RED",
+      "comfort": "3.9/5",
+      "image": "seven-day-2026-12-22.png",
+      "sha256": "85e34583294a88f3b3861a3949a45f22bf09565e7cc7da2444e5e9f50f4f9c7e"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "extended",
+      "status": "YELLOW",
+      "worstStatus": "RED",
+      "comfort": "3.3/5",
+      "image": "seven-day-2026-12-23.png",
+      "sha256": "2878f2aea8c2a15c849ce2e2a333556da746a1f7f3567ec8b9ca289b8bf32e5a"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "extended",
+      "status": "YELLOW",
+      "worstStatus": "RED",
+      "comfort": "3.5/5",
+      "image": "seven-day-2026-12-24.png",
+      "sha256": "06ae3ecb2e89b632cfcfed4132d7d89b2853718d2db28363953ca8ac46e008d9"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.1/5",
+      "image": "seven-day-2026-12-25.png",
+      "sha256": "6194cd965096dcf50fef6b8b5df700899b328761733acf0cf99201bfe9ad254a"
+    }
+  ]
+}
