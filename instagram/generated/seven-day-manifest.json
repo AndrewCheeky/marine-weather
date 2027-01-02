@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2027-01-02T06:52:46.712Z-5ca4fa1e-bdb4-4cf5-9b8f-ad07d15b4e06",
+  "mode": "PRODUCTION",
+  "days": [
+    {
+      "date": "2027-01-02",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.8/5",
+      "image": "seven-day-2027-01-02.png",
+      "sha256": "9f395cdb1f47b4d1ec204e10a9f8104f5f37009e0485395745d73ea7cef1bfe7"
+    },
+    {
+      "date": "2027-01-03",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.7/5",
+      "image": "seven-day-2027-01-03.png",
+      "sha256": "b710697c7758d6d4d867c2cc902a28dccd5d0a7f778c32ddde605368898b2c93"
+    },
+    {
+      "date": "2027-01-04",
+      "category": "short-range",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.6/5",
+      "image": "seven-day-2027-01-04.png",
+      "sha256": "16c012c2e3c6bc5f3019ac089701e8e3a6cb57fb7bd188b8030322fad1d8d4ad"
+    },
+    {
+      "date": "2027-01-05",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.7/5",
+      "image": "seven-day-2027-01-05.png",
+      "sha256": "11d397f31f1af517feb9e933ecdb412dbac43f41d74744a10c37553a904d83c8"
+    },
+    {
+      "date": "2027-01-06",
+      "category": "extended",
+      "status": "GREEN",
+      "worstStatus": "AMBER",
+      "comfort": "4.6/5",
+      "image": "seven-day-2027-01-06.png",
+      "sha256": "d090928380c2d59fedb4f01c48c141316fb08eb7290f4ca8fbfa52b1e20d0882"
+    },
+    {
+      "date": "2027-01-07",
+      "category": "extended",
+      "status": "YELLOW",
+      "worstStatus": "AMBER",
+      "comfort": "4.6/5",
+      "image": "seven-day-2027-01-07.png",
+      "sha256": "2ac4c27e6b54b72ad4750782a2aca6d230cd3b3b6cceca49525505ddd2af539f"
+    },
+    {
+      "date": "2027-01-08",
+      "category": "extended",
+      "status": "YELLOW",
+      "worstStatus": "AMBER",
+      "comfort": "4.7/5",
+      "image": "seven-day-2027-01-08.png",
+      "sha256": "cef2c63d5a40217aab89e5f85e2246761dbf0364b124b1fb1abe627f44449f2f"
+    }
+  ]
+}
